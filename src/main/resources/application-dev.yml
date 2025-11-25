@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    dynamic:
+      enabled: true #启用动态数据源，默认true
+      primary: master #设置默认的数据源或者数据源组,默认值即为master
+      strict: false #严格匹配数据源,默认false. true未匹配到指定数据源时抛异常,false使用默认数据源
+      grace-destroy: false
+      datasource:
+        master:  # 主库配置
+          url: jdbc:mysql://localhost:3306/crud27?useSSL=false&serverTimezone=Asia/Shanghai
+          username: root
+          password: 200628
+          driver-class-name: com.mysql.cj.jdbc.Driver
+        slave_1:   # 从库配置 - 确保这个配置存在且正确
+          url: jdbc:mysql://localhost:3306/crud272?useSSL=false&serverTimezone=Asia/Shanghai
+          username: root
+          password: 200628
+          driver-class-name: com.mysql.cj.jdbc.Driver
+sms:
+  enabled: true
+  provider: aliyun
+  access-key-id: "your-access-key-id"
+  access-key-secret: "your-access-key-secret"
+  sign-name: "你的签名"
+  default-template-id: "SMS_123456789"
+  connect-timeout: 5000
+  read-timeout: 10000
+  max-retries: 3

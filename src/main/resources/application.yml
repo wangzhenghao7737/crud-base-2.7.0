@@ -1,0 +1,28 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: crud27
+  main:
+    allow-bean-definition-overriding: true
+  data:
+    redis:
+      host: 8.155.47.69
+      port: 6379
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.crud27.entity.domain
+  configuration:
+    global-config:
+      db-config:
+        logic-delete-enable: true
+        logic-delete-value: 1
+        logic-not-delete-value: 0
+        logic-delete-value-type: int
+        logic-delete-field: logic_delete
+    map-underscore-to-camel-case: true
+    auto-mapping-behavior: full
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+server:
+  port: 8081
